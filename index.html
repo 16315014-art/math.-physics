@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数学・物理 公式集 | 分野・単元別ステップナビ</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans JP & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <!-- KaTeX for Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 黒板風数式エリアのKaTeX視認性調整 */
+    .chalkboard-math .katex {
+      color: #f8fafc;
+    }
+    .chalkboard-math .katex .mord.text {
+      color: #e2e8f0;
+    }
+    /* スクロールバーの視認性向上 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #cbd5e1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #64748b;
+      border-radius: 4px;
+    }
+    /* 最初の画面・2つ目の画面用：深みのあるダーク背景（多層オーロラ＋精密グリッド） */
+    .dark-field-bg {
+      background-color: #050811;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.24), transparent 46%),
+        radial-gradient(circle at 82% 78%, rgba(14, 165, 233, 0.20), transparent 46%),
+        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.08), transparent 60%),
+        linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px, 24px 24px;
+    }
+    /* 背景の幾何学オービットアニメーション（文字なし純粋装飾） */
+    @keyframes slowSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    @keyframes slowSpinReverse {
+      from { transform: translate(-50%, -50%) rotate(360deg); }
+      to { transform: translate(-50%, -50%) rotate(0deg); }
+    }
+    .bg-orbit-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: slowSpin 90s linear infinite;
+    }
+    .bg-orbit-ring-reverse {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: slowSpinReverse 120s linear infinite;
+    }
+    /* 分野・教科選択ボタン用の高級感ある多層ベゼル・立体オーラフレーム */
+    .field-framed-btn {
+      --btn-glow: rgba(99, 102, 241, 0.48);
+      position: relative;
+      isolation: isolate;
+      border: 2.5px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 0 0 4px rgba(7, 11, 22, 0.92),
+        0 0 0 6px rgba(255, 255, 255, 0.22),
+        0 0 28px -4px var(--btn-glow),
+        0 20px 42px rgba(0, 0, 0, 0.72),
+        inset 0 2px 8px rgba(255, 255, 255, 0.45),
+        inset 0 -8px 18px rgba(0, 0, 0, 0.42);
+    }
+    /* 外周の精密目盛り風ダブルリング */
+    .field-framed-btn::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 9999px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.24);
+      pointer-events: none;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, opacity 0.3s ease;
+      opacity: 0.75;
+    }
+    /* ボタン内部のガラスドーム光沢 */
+    .field-framed-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.06) 42%, transparent 70%);
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .field-framed-btn:hover {
+      border-color: rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 0 0 4px rgba(7, 11, 22, 0.95),
+        0 0 0 7px rgba(255, 255, 255, 0.48),
+        0 0 46px 4px var(--btn-glow),
+        0 26px 52px rgba(0, 0, 0, 0.82),
+        inset 0 2px 12px rgba(255, 255, 255, 0.65),
+        inset 0 -8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .field-framed-btn:hover::before {
+      transform: scale(1.06) rotate(30deg);
+      border-color: rgba(255, 255, 255, 0.58);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-900 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-600 selection:text-white">
+
+  <!-- 濃紺の引き締まったヘッダー -->
+  <header class="sticky top-0 z-30 bg-slate-900 text-white shadow-lg border-b border-slate-700">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- ロゴ（タップで最初の教科選択画面へ戻る） -->
+      <button id="homeLogoBtn" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div id="headerLogoIcon" class="w-10 h-10 rounded-xl bg-indigo-500 group-hover:bg-indigo-400 text-white flex items-center justify-center font-extrabold text-xl shadow-md transition-colors">
+          ∑
+        </div>
+        <div>
+          <h1 id="headerTitle" class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">数学・物理 公式集</h1>
+          <p id="headerSubtitle" class="text-[11px] text-slate-300 hidden sm:block">教科・分野・単元別に整理された公式集</p>
+        </div>
+      </button>
+
+      <!-- 右側アクションボタン（暗記モードのみ） -->
+      <div class="flex items-center">
+        <button
+          id="memorizeModeBtn"
+          type="button"
+          title="数式を隠してテストする暗記モード"
+          class="flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-600 transition-all"
+        >
+          <i data-lucide="eye-off" class="w-4 h-4 text-rose-400"></i>
+          <span>暗記モード</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ領域 -->
+  <main class="flex-1 w-full flex flex-col">
+
+    <!-- =================================================================== -->
+    <!-- 画面0：教科選択画面（数学・物理）                                   -->
+    <!-- =================================================================== -->
+    <section id="subjectSelectionView" class="dark-field-bg flex-1 w-full flex items-center justify-center px-4 sm:px-6 py-10 sm:py-14 relative overflow-hidden">
+      <!-- 背景の純粋な幾何学リング装飾 -->
+      <div class="bg-orbit-ring w-[340px] h-[340px] sm:w-[520px] sm:h-[520px] border border-indigo-400/15"></div>
+      <div class="bg-orbit-ring-reverse w-[500px] h-[500px] sm:w-[760px] sm:h-[760px] border border-dashed border-cyan-400/10"></div>
+      <div id="subjectCardsGrid" class="relative z-10 flex flex-wrap justify-center items-center gap-10 sm:gap-16 max-w-4xl mx-auto"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 画面1A：数学の分野選択画面（中学数学〜数III）                       -->
+    <!-- =================================================================== -->
+    <section id="fieldSelectionView" class="hidden dark-field-bg flex-1 w-full flex flex-col justify-between px-4 sm:px-6 py-6 sm:py-10 relative overflow-hidden">
+      <!-- 背景の純粋な幾何学リング装飾 -->
+      <div class="bg-orbit-ring w-[420px] h-[420px] sm:w-[660px] sm:h-[660px] border border-indigo-400/15"></div>
+      <div class="bg-orbit-ring-reverse w-[620px] h-[620px] sm:w-[920px] sm:h-[920px] border border-dashed border-sky-400/10"></div>
+
+      <div class="relative z-10 max-w-6xl w-full mx-auto">
+        <button
+          type="button"
+          data-action="back-to-subjects"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900/75 backdrop-blur-md hover:bg-slate-800/90 text-slate-100 border border-white/20 hover:border-white/40 text-xs sm:text-sm font-bold shadow-lg transition-all"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4 text-indigo-300"></i>
+          <span>教科選択に戻る</span>
+        </button>
+      </div>
+
+      <div class="relative z-10 flex-1 flex items-center justify-center py-6">
+        <!-- 7つの丸い分野選択ボタン -->
+        <div id="fieldCardsGrid" class="flex flex-wrap justify-center items-center gap-7 sm:gap-10 max-w-4xl mx-auto"></div>
+      </div>
+
+      <div class="h-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 画面1B：物理の課程選択画面（物理基礎・物理）                        -->
+    <!-- =================================================================== -->
+    <section id="physicsCourseView" class="hidden dark-field-bg flex-1 w-full flex flex-col justify-between px-4 sm:px-6 py-6 sm:py-10 relative overflow-hidden">
+      <!-- 背景の純粋な幾何学リング装飾 -->
+      <div class="bg-orbit-ring w-[360px] h-[360px] sm:w-[560px] sm:h-[560px] border border-teal-400/15"></div>
+      <div class="bg-orbit-ring-reverse w-[540px] h-[540px] sm:w-[800px] sm:h-[800px] border border-dashed border-emerald-400/10"></div>
+
+      <div class="relative z-10 max-w-6xl w-full mx-auto">
+        <button
+          type="button"
+          data-action="back-to-subjects"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900/75 backdrop-blur-md hover:bg-slate-800/90 text-slate-100 border border-white/20 hover:border-white/40 text-xs sm:text-sm font-bold shadow-lg transition-all"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4 text-teal-300"></i>
+          <span>教科選択に戻る</span>
+        </button>
+      </div>
+
+      <div class="relative z-10 flex-1 flex items-center justify-center py-6">
+        <!-- 2つの丸い課程選択ボタン（物理基礎・物理） -->
+        <div id="physicsCourseCardsGrid" class="flex flex-wrap justify-center items-center gap-10 sm:gap-16 max-w-4xl mx-auto"></div>
+      </div>
+
+      <div class="h-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 画面1C：物理の5分野選択画面（力学・熱力学・波動・電磁気・原子）     -->
+    <!-- =================================================================== -->
+    <section id="physicsFieldView" class="hidden dark-field-bg flex-1 w-full flex flex-col justify-between px-4 sm:px-6 py-6 sm:py-10 relative overflow-hidden">
+      <!-- 背景の純粋な幾何学リング装飾 -->
+      <div class="bg-orbit-ring w-[400px] h-[400px] sm:w-[620px] sm:h-[620px] border border-teal-400/15"></div>
+      <div class="bg-orbit-ring-reverse w-[580px] h-[580px] sm:w-[860px] sm:h-[860px] border border-dashed border-cyan-400/10"></div>
+
+      <div class="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between gap-3">
+        <button
+          id="backToPhysicsCoursesBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900/75 backdrop-blur-md hover:bg-slate-800/90 text-slate-100 border border-white/20 hover:border-white/40 text-xs sm:text-sm font-bold shadow-lg transition-all"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4 text-teal-300"></i>
+          <span>物理基礎・物理の選択に戻る</span>
+        </button>
+        <span id="physicsCourseIndicator" class="px-4 py-1.5 rounded-full bg-slate-900/80 backdrop-blur-md border border-teal-400/35 text-teal-300 text-xs sm:text-sm font-extrabold shadow-md"></span>
+      </div>
+
+      <div class="relative z-10 flex-1 flex items-center justify-center py-6">
+        <!-- 5つの丸い物理分野選択ボタン -->
+        <div id="physicsFieldCardsGrid" class="flex flex-wrap justify-center items-center gap-7 sm:gap-10 max-w-4xl mx-auto"></div>
+      </div>
+
+      <div class="h-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 画面1B：物理の課程選択画面（物理基礎・物理）                        -->
+    <!-- =================================================================== -->
+    <section id="physicsCourseView" class="hidden dark-field-bg flex-1 w-full flex flex-col justify-between px-4 sm:px-6 py-6 sm:py-10 relative overflow-hidden">
+      <div class="relative z-10 max-w-6xl w-full mx-auto">
+        <button
+          type="button"
+          data-action="back-to-subjects"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-800/90 hover:bg-slate-700 text-slate-100 border border-slate-600 text-xs sm:text-sm font-bold shadow-md transition-colors"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4 text-teal-300"></i>
+          <span>教科選択に戻る</span>
+        </button>
+      </div>
+
+      <div class="relative z-10 flex-1 flex items-center justify-center py-6">
+        <!-- 2つの丸い課程選択ボタン（物理基礎・物理） -->
+        <div id="physicsCourseCardsGrid" class="flex flex-wrap justify-center items-center gap-8 sm:gap-12 max-w-4xl mx-auto"></div>
+      </div>
+
+      <div class="h-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 画面1C：物理の5分野選択画面（力学・熱力学・波動・電磁気・原子）     -->
+    <!-- =================================================================== -->
+    <section id="physicsFieldView" class="hidden dark-field-bg flex-1 w-full flex flex-col justify-between px-4 sm:px-6 py-6 sm:py-10 relative overflow-hidden">
+      <div class="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between gap-3">
+        <button
+          id="backToPhysicsCoursesBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-800/90 hover:bg-slate-700 text-slate-100 border border-slate-600 text-xs sm:text-sm font-bold shadow-md transition-colors"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4 text-teal-300"></i>
+          <span>物理基礎・物理の選択に戻る</span>
+        </button>
+        <span id="physicsCourseIndicator" class="px-4 py-1.5 rounded-full bg-slate-800/90 border border-slate-600 text-teal-300 text-xs sm:text-sm font-extrabold"></span>
+      </div>
+
+      <div class="relative z-10 flex-1 flex items-center justify-center py-6">
+        <!-- 5つの丸い物理分野選択ボタン -->
+        <div id="physicsFieldCardsGrid" class="flex flex-wrap justify-center items-center gap-6 sm:gap-9 max-w-4xl mx-auto"></div>
+      </div>
+
+      <div class="h-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 画面2：単元絞り込みボタン画面                                       -->
+    <!-- =================================================================== -->
+    <section id="unitSelectionView" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+      <!-- 戻るボタン＆パンくず -->
+      <div class="flex items-center justify-between gap-3">
+        <button
+          id="backToFieldsFromUnitsBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold shadow-sm transition-colors"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>分野選択に戻る</span>
+        </button>
+        <div class="text-xs sm:text-sm font-bold text-slate-300">
+          <span id="unitStepBreadcrumbPrefix">分野選択</span> &gt; <span id="unitStepBreadcrumbField" class="text-white"></span>
+        </div>
+      </div>
+
+      <!-- 選択中の分野バナー -->
+      <div id="unitSelectionBanner" class="rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-black/25 text-white text-xs font-bold mb-1.5">STEP 2：単元の絞り込み</span>
+          <h2 id="unitSelectionHeading" class="text-2xl sm:text-3xl font-extrabold tracking-tight"></h2>
+          <p id="unitSelectionSub" class="text-xs sm:text-sm text-white/90 mt-1">下のボタンから単元を絞り込んで公式を表示します。</p>
+        </div>
+        <button
+          id="viewAllInFieldBtn"
+          type="button"
+          class="shrink-0 px-6 py-3 rounded-full bg-white text-slate-900 hover:bg-slate-100 text-sm font-extrabold shadow-md flex items-center justify-center gap-2 transition-transform active:scale-95"
+        >
+          <span>この分野のすべてを表示</span>
+          <span id="viewAllInFieldCount" class="px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-xs">0</span>
+        </button>
+      </div>
+
+      <!-- 単元を絞る丸みのあるボタン一覧 -->
+      <div id="unitButtonsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 画面3：公式一覧表示画面                                             -->
+    <!-- =================================================================== -->
+    <section id="formulaListView" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
+      <!-- 上部ナビゲーション（分野選択へ・単元選択へ） -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-800 text-white p-3.5 sm:p-4 rounded-2xl shadow-md">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="backToFieldsFromFormulasBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-700 hover:bg-slate-600 text-xs sm:text-sm font-bold text-slate-100 transition-colors"
+          >
+            <i data-lucide="home" class="w-4 h-4 text-indigo-300"></i>
+            <span>分野選択</span>
+          </button>
+
+          <button
+            id="backToUnitsFromFormulasBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-bold text-white transition-colors"
+          >
+            <i data-lucide="list-filter" class="w-4 h-4"></i>
+            <span>単元を選び直す</span>
+          </button>
+        </div>
+
+        <div class="text-xs sm:text-sm font-bold text-slate-200">
+          表示中: <span id="visibleFormulaCount" class="text-amber-300 text-base font-extrabold">0</span> 件
+        </div>
+      </div>
+
+      <!-- 見出し＆同じ分野内のクイック単元切替ボタンバー -->
+      <div class="bg-slate-100 border-2 border-slate-300 rounded-2xl p-4 sm:p-5 shadow-xs">
+        <div class="flex items-center gap-2 mb-2">
+          <span id="formulaViewFieldBadge" class="px-3 py-1 rounded-full text-xs font-extrabold text-white"></span>
+          <h2 id="formulaViewHeading" class="text-lg sm:text-2xl font-extrabold text-slate-900"></h2>
+        </div>
+        <!-- クイック単元切替ピル -->
+        <div id="quickUnitFilterBar" class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-300"></div>
+      </div>
+
+      <!-- 暗記モード案内バナー -->
+      <div id="memorizeBanner" class="hidden p-4 rounded-2xl bg-rose-900 text-white border-2 border-rose-500 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+          <i data-lucide="sparkles" class="w-5 h-5 text-rose-300 shrink-0"></i>
+          <span><strong>暗記モードON：</strong>黒板の数式が赤シートで隠れています。数式枠をタップすると答えが表示されます。</span>
+        </div>
+        <button id="revealAllTempBtn" type="button" class="shrink-0 px-4 py-2 rounded-full bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-sm transition-colors">
+          すべて一時表示
+        </button>
+      </div>
+
+      <!-- 公式カードグリッド -->
+      <div id="formulaGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <!-- 0件時の表示 -->
+      <div id="emptyState" class="hidden py-14 text-center bg-slate-100 rounded-2xl border-2 border-slate-300 p-6">
+        <div class="w-14 h-14 rounded-full bg-slate-300 text-slate-600 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="search-x" class="w-7 h-7"></i>
+        </div>
+        <h3 class="text-base font-extrabold text-slate-800 mb-1">該当する公式が見つかりませんでした</h3>
+        <p class="text-sm text-slate-600 mb-4">最初の画面に戻って選び直してください。</p>
+        <button id="resetToHomeBtn" type="button" class="px-6 py-2.5 rounded-full bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition-colors">
+          教科選択画面へ戻る
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. 教科・課程・分野のテーマ設定
+    // =========================================================================
+    const SUBJECT_CONFIG = [
+      {
+        id: "math",
+        name: "数学",
+        cardBg: "bg-gradient-to-br from-indigo-500 via-indigo-700 to-slate-900 hover:from-indigo-400 hover:via-indigo-600 hover:to-blue-900",
+        glow: "rgba(99, 102, 241, 0.65)"
+      },
+      {
+        id: "physics",
+        name: "物理",
+        cardBg: "bg-gradient-to-br from-teal-500 via-emerald-700 to-slate-900 hover:from-teal-400 hover:via-emerald-600 hover:to-teal-900",
+        glow: "rgba(20, 184, 166, 0.65)"
+      }
+    ];
+
+    const PHYSICS_COURSE_CONFIG = [
+      {
+        id: "physics-basic",
+        name: "物理基礎",
+        cardBg: "bg-gradient-to-br from-cyan-500 via-teal-700 to-slate-900 hover:from-cyan-400 hover:via-teal-600 hover:to-cyan-900",
+        glow: "rgba(6, 182, 212, 0.62)"
+      },
+      {
+        id: "physics-adv",
+        name: "物理",
+        cardBg: "bg-gradient-to-br from-emerald-500 via-green-700 to-slate-900 hover:from-emerald-400 hover:via-green-600 hover:to-emerald-900",
+        glow: "rgba(16, 185, 129, 0.62)"
+      }
+    ];
+
+    // 数学の7分野設定
+    const MATH_FIELD_CONFIG = [
+      {
+        key: "中学数学",
+        name: "中学数学",
+        subtitle: "文字式・方程式・関数・図形・確率の基礎",
+        cardBg: "bg-gradient-to-br from-emerald-500 via-teal-700 to-slate-900 hover:from-emerald-400 hover:via-teal-600 hover:to-teal-900",
+        glow: "rgba(16, 185, 129, 0.60)",
+        headerBg: "bg-emerald-700",
+        accentBorder: "border-emerald-600",
+        hoverBorder: "hover:border-emerald-600",
+        badgeBg: "bg-emerald-700",
+        pillActive: "bg-emerald-700 text-white border-emerald-700"
+      },
+      {
+        key: "数I",
+        name: "数I",
+        subtitle: "数と式・2次関数・三角比・データの分析",
+        cardBg: "bg-gradient-to-br from-blue-500 via-blue-700 to-slate-900 hover:from-blue-400 hover:via-blue-600 hover:to-blue-900",
+        glow: "rgba(59, 130, 246, 0.60)",
+        headerBg: "bg-blue-700",
+        accentBorder: "border-blue-600",
+        hoverBorder: "hover:border-blue-600",
+        badgeBg: "bg-blue-700",
+        pillActive: "bg-blue-700 text-white border-blue-700"
+      },
+      {
+        key: "数A",
+        name: "数A",
+        subtitle: "場合の数と確率・図形の性質・整数の性質",
+        cardBg: "bg-gradient-to-br from-cyan-500 via-sky-700 to-slate-900 hover:from-cyan-400 hover:via-sky-600 hover:to-sky-900",
+        glow: "rgba(6, 182, 212, 0.60)",
+        headerBg: "bg-cyan-700",
+        accentBorder: "border-cyan-600",
+        hoverBorder: "hover:border-cyan-600",
+        badgeBg: "bg-cyan-700",
+        pillActive: "bg-cyan-700 text-white border-cyan-700"
+      },
+      {
+        key: "数II",
+        name: "数II",
+        subtitle: "式と証明・複素数・図形と方程式・三角/指数対数・微積",
+        cardBg: "bg-gradient-to-br from-indigo-500 via-indigo-700 to-slate-900 hover:from-indigo-400 hover:via-indigo-600 hover:to-indigo-900",
+        glow: "rgba(99, 102, 241, 0.60)",
+        headerBg: "bg-indigo-700",
+        accentBorder: "border-indigo-600",
+        hoverBorder: "hover:border-indigo-600",
+        badgeBg: "bg-indigo-700",
+        pillActive: "bg-indigo-700 text-white border-indigo-700"
+      },
+      {
+        key: "数B",
+        name: "数B",
+        subtitle: "等差/等比数列・シグマ・漸化式・統計的な推測",
+        cardBg: "bg-gradient-to-br from-violet-500 via-purple-700 to-slate-900 hover:from-violet-400 hover:via-purple-600 hover:to-purple-900",
+        glow: "rgba(139, 92, 246, 0.60)",
+        headerBg: "bg-violet-700",
+        accentBorder: "border-violet-600",
+        hoverBorder: "hover:border-violet-600",
+        badgeBg: "bg-violet-700",
+        pillActive: "bg-violet-700 text-white border-violet-700"
+      },
+      {
+        key: "数C",
+        name: "数C",
+        subtitle: "平面/空間ベクトル・複素数平面・2次曲線",
+        cardBg: "bg-gradient-to-br from-amber-500 via-orange-700 to-slate-900 hover:from-amber-400 hover:via-orange-600 hover:to-orange-900",
+        glow: "rgba(245, 158, 11, 0.60)",
+        headerBg: "bg-amber-700",
+        accentBorder: "border-amber-600",
+        hoverBorder: "hover:border-amber-600",
+        badgeBg: "bg-amber-700",
+        pillActive: "bg-amber-700 text-white border-amber-700"
+      },
+      {
+        key: "数III",
+        name: "数III",
+        subtitle: "極限・微分法・積分法（面積・体積）",
+        cardBg: "bg-gradient-to-br from-rose-500 via-red-700 to-slate-900 hover:from-rose-400 hover:via-red-600 hover:to-red-900",
+        glow: "rgba(244, 63, 94, 0.60)",
+        headerBg: "bg-rose-700",
+        accentBorder: "border-rose-600",
+        hoverBorder: "hover:border-rose-600",
+        badgeBg: "bg-rose-700",
+        pillActive: "bg-rose-700 text-white border-rose-700"
+      }
+    ];
+
+    // 物理の5分野設定（物理基礎・物理で共通のテーマカラー・アイコン設定）
+    const PHYSICS_5_FIELDS = [
+      {
+        name: "力学",
+        subBasic: "等加速度直線運動・力と運動方程式・仕事とエネルギー",
+        subAdv: "平面運動・剛体・運動量保存・円運動・単振動・万有引力",
+        cardBg: "bg-gradient-to-br from-blue-500 via-indigo-700 to-slate-900 hover:from-blue-400 hover:via-indigo-600 hover:to-indigo-900",
+        glow: "rgba(59, 130, 246, 0.60)",
+        headerBg: "bg-blue-700",
+        accentBorder: "border-blue-600",
+        hoverBorder: "hover:border-blue-600",
+        badgeBg: "bg-blue-700",
+        pillActive: "bg-blue-700 text-white border-blue-700"
+      },
+      {
+        name: "熱力学",
+        subBasic: "温度と熱量・比熱・熱力学第1法則・熱効率",
+        subAdv: "状態方程式・気体分子運動論・モル比熱・ポアソンの法則",
+        cardBg: "bg-gradient-to-br from-orange-500 via-red-700 to-slate-900 hover:from-orange-400 hover:via-red-600 hover:to-red-900",
+        glow: "rgba(249, 115, 22, 0.60)",
+        headerBg: "bg-orange-700",
+        accentBorder: "border-orange-600",
+        hoverBorder: "hover:border-orange-600",
+        badgeBg: "bg-orange-700",
+        pillActive: "bg-orange-700 text-white border-orange-700"
+      },
+      {
+        name: "波動",
+        subBasic: "波の基本式・弦の固有振動・気柱の共鳴",
+        subAdv: "正弦波の式・ドップラー効果・光の屈折・レンズ・干渉",
+        cardBg: "bg-gradient-to-br from-cyan-500 via-sky-700 to-slate-900 hover:from-cyan-400 hover:via-sky-600 hover:to-sky-900",
+        glow: "rgba(6, 182, 212, 0.60)",
+        headerBg: "bg-cyan-700",
+        accentBorder: "border-cyan-600",
+        hoverBorder: "hover:border-cyan-600",
+        badgeBg: "bg-cyan-700",
+        pillActive: "bg-cyan-700 text-white border-cyan-700"
+      },
+      {
+        name: "電磁気",
+        subBasic: "電流・オームの法則・抵抗の接続・電力・交流",
+        subAdv: "クーロンの法則・電場と電位・コンデンサー・磁場・電磁誘導",
+        cardBg: "bg-gradient-to-br from-amber-500 via-yellow-700 to-slate-900 hover:from-amber-400 hover:via-yellow-600 hover:to-yellow-900",
+        glow: "rgba(245, 158, 11, 0.60)",
+        headerBg: "bg-amber-700",
+        accentBorder: "border-amber-600",
+        hoverBorder: "hover:border-amber-600",
+        badgeBg: "bg-amber-700",
+        pillActive: "bg-amber-700 text-white border-amber-700"
+      },
+      {
+        name: "原子",
+        subBasic: "放射線・半減期・質量とエネルギーの等価性",
+        subAdv: "光電効果・コンプトン効果・ド・ブロイ波長・ボーアモデル",
+        cardBg: "bg-gradient-to-br from-purple-500 via-fuchsia-700 to-slate-900 hover:from-purple-400 hover:via-fuchsia-600 hover:to-fuchsia-900",
+        glow: "rgba(168, 85, 247, 0.60)",
+        headerBg: "bg-purple-700",
+        accentBorder: "border-purple-600",
+        hoverBorder: "hover:border-purple-600",
+        badgeBg: "bg-purple-700",
+        pillActive: "bg-purple-700 text-white border-purple-700"
+      }
+    ];
+
+    // 数学・物理基礎・物理の全分野マップを構築
+    const FIELD_MAP = {};
+    MATH_FIELD_CONFIG.forEach(f => {
+      FIELD_MAP[f.key] = {
+        key: f.key,
+        subject: "math",
+        courseName: "数学",
+        displayName: f.name,
+        badgeLabel: f.name,
+        subtitle: f.subtitle,
+        cardBg: f.cardBg,
+        headerBg: f.headerBg,
+        accentBorder: f.accentBorder,
+        hoverBorder: f.hoverBorder,
+        badgeBg: f.badgeBg,
+        pillActive: f.pillActive
+      };
+    });
+
+    PHYSICS_5_FIELDS.forEach(pf => {
+      const basicKey = `物理基礎:${pf.name}`;
+      FIELD_MAP[basicKey] = {
+        key: basicKey,
+        subject: "physics",
+        courseId: "physics-basic",
+        courseName: "物理基礎",
+        displayName: pf.name,
+        badgeLabel: `物理基礎・${pf.name}`,
+        subtitle: pf.subBasic,
+        cardBg: pf.cardBg,
+        headerBg: pf.headerBg,
+        accentBorder: pf.accentBorder,
+        hoverBorder: pf.hoverBorder,
+        badgeBg: pf.badgeBg,
+        pillActive: pf.pillActive
+      };
+
+      const advKey = `物理:${pf.name}`;
+      FIELD_MAP[advKey] = {
+        key: advKey,
+        subject: "physics",
+        courseId: "physics-adv",
+        courseName: "物理",
+        displayName: pf.name,
+        badgeLabel: `物理・${pf.name}`,
+        subtitle: pf.subAdv,
+        cardBg: pf.cardBg,
+        headerBg: pf.headerBg,
+        accentBorder: pf.accentBorder,
+        hoverBorder: pf.hoverBorder,
+        badgeBg: pf.badgeBg,
+        pillActive: pf.pillActive
+      };
+    });
+
+    // =========================================================================
+    // 2. 数学・物理基礎・物理 公式データベース
+    // =========================================================================
+    const FORMULA_DATA = [
+      // ==================== 中学数学 ====================
+      {
+        id: "jh-exp-1",
+        field: "中学数学",
+        unit: "式の展開と因数分解",
+        title: "乗法公式（基本の展開公式）",
+        latex: "$$(x+a)(x+b) = x^2 + (a+b)x + ab$$ $$(a \\pm b)^2 = a^2 \\pm 2ab + b^2, \\quad (a+b)(a-b) = a^2 - b^2$$",
+        note: "右辺から左辺への変形が因数分解の基本パターンです。"
+      },
+      {
+        id: "jh-eq-1",
+        field: "中学数学",
+        unit: "方程式・関数",
+        title: "2次方程式の解の公式",
+        latex: "$$ax^2 + bx + c = 0 \\ (a \\neq 0) \\implies x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$",
+        note: "因数分解できない2次方程式を解くための万能公式です。"
+      },
+      {
+        id: "jh-eq-2",
+        field: "中学数学",
+        unit: "方程式・関数",
+        title: "2乗に比例する関数の変化の割合",
+        latex: "$$y = ax^2 \\ \\text{で} \\ x \\ \\text{が} \\ p \\ \\text{から} \\ q \\ \\text{まで増加するとき：変化の割合} = a(p+q)$$",
+        note: "1次関数 y=ax+b では変化の割合は常に一定値 a になります。"
+      },
+      {
+        id: "jh-geo-1",
+        field: "中学数学",
+        unit: "図形と計量・定理",
+        title: "三平方の定理（ピタゴラスの定理）",
+        latex: "$$a^2 + b^2 = c^2 \\quad (c\\text{：斜辺})$$",
+        note: "直角三角形の3辺の長さの関係。3:4:5 や 5:12:13 の比も頻出です。"
+      },
+      {
+        id: "jh-geo-2",
+        field: "中学数学",
+        unit: "図形と計量・定理",
+        title: "扇形の弧の長さと面積",
+        latex: "$$\\text{弧の長さ } l = 2\\pi r \\times \\frac{a}{360}, \\quad \\text{面積 } S = \\pi r^2 \\times \\frac{a}{360} = \\frac{1}{2}lr$$",
+        note: "半径 r、中心角 a° のとき。S = 1/2 lr は円錐の側面積でも活躍します。"
+      },
+      {
+        id: "jh-geo-3",
+        field: "中学数学",
+        unit: "図形と計量・定理",
+        title: "球の表面積と体積",
+        latex: "$$\\text{表面積 } S = 4\\pi r^2, \\quad \\text{体積 } V = \\frac{4}{3}\\pi r^3$$",
+        note: "半径 r の球。「心配アール二乗」「身の上に心配アール三乗」で覚えます。"
+      },
+
+      // ==================== 数I ====================
+      {
+        id: "m1-alg-1",
+        field: "数I",
+        unit: "数と式",
+        title: "3次の乗法公式と因数分解",
+        latex: "$$(a \\pm b)^3 = a^3 \\pm 3a^2b + 3ab^2 \\pm b^3$$ $$a^3 \\pm b^3 = (a \\pm b)(a^2 \\mp ab + b^2)$$",
+        note: "3乗の因数分解は符号の位置（複号同順）に注意しましょう。"
+      },
+      {
+        id: "m1-alg-2",
+        field: "数I",
+        unit: "数と式",
+        title: "絶対値を含む方程式・不等式（c > 0）",
+        latex: "$$|x| = c \\iff x = \\pm c, \\quad |x| < c \\iff -c < x < c, \\quad |x| > c \\iff x < -c, \\ c < x$$",
+        note: "原点からの距離として数直線でイメージするとミスを防げます。"
+      },
+      {
+        id: "m1-qf-1",
+        field: "数I",
+        unit: "2次関数",
+        title: "2次関数の平方完成と頂点",
+        latex: "$$y = ax^2 + bx + c = a\\left(x + \\frac{b}{2a}\\right)^2 - \\frac{b^2 - 4ac}{4a}$$",
+        note: "頂点の座標は (-b/(2a), -(b^2-4ac)/(4a))、軸は直線 x = -b/(2a) です。"
+      },
+      {
+        id: "m1-qf-2",
+        field: "数I",
+        unit: "2次関数",
+        title: "2次方程式の判別式 D",
+        latex: "$$D = b^2 - 4ac \\quad \\begin{cases} D > 0 \\iff \\text{異なる2つの実数解} \\\\ D = 0 \\iff \\text{重解} \\\\ D < 0 \\iff \\text{実数解なし} \\end{cases}$$",
+        note: "2次関数のグラフと x 軸の共有点の個数判定にもそのまま使えます。"
+      },
+      {
+        id: "m1-trig-1",
+        field: "数I",
+        unit: "図形と計量（三角比）",
+        title: "三角比の相互関係",
+        latex: "$$\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}, \\quad \\sin^2\\theta + \\cos^2\\theta = 1, \\quad 1 + \\tan^2\\theta = \\frac{1}{\\cos^2\\theta}$$",
+        note: "sin, cos, tan のうち1つが分かれば残り2つを求められます。"
+      },
+      {
+        id: "m1-trig-2",
+        field: "数I",
+        unit: "図形と計量（三角比）",
+        title: "正弦定理と余弦定理",
+        latex: "$$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R$$ $$a^2 = b^2 + c^2 - 2bc\\cos A$$",
+        note: "R は外接円の半径。向かい合う辺と角が分かれば正弦定理、2辺と間の角なら余弦定理。"
+      },
+      {
+        id: "m1-trig-3",
+        field: "数I",
+        unit: "図形と計量（三角比）",
+        title: "三角形の面積公式",
+        latex: "$$S = \\frac{1}{2}bc\\sin A = \\frac{1}{2}ca\\sin B = \\frac{1}{2}ab\\sin C$$",
+        note: "2辺とその間の角の正弦から面積を求めます。"
+      },
+      {
+        id: "m1-data-1",
+        field: "数I",
+        unit: "データの分析",
+        title: "分散・標準偏差と相関係数",
+        latex: "$$s^2 = \\overline{x^2} - (\\bar{x})^2, \\quad s = \\sqrt{s^2}, \\quad r = \\frac{s_{xy}}{s_x s_y} \\ (-1 \\le r \\le 1)$$",
+        note: "分散は「2乗の平均 − 平均の2乗」で素早く計算できます。"
+      },
+
+      // ==================== 数A ====================
+      {
+        id: "ma-prob-1",
+        field: "数A",
+        unit: "場合の数と確率",
+        title: "順列と組合せの基本公式",
+        latex: "$${}_n\\mathrm{P}_r = \\frac{n!}{(n-r)!}, \\quad {}_n\\mathrm{C}_r = \\frac{{}_n\\mathrm{P}_r}{r!} = \\frac{n!}{r!(n-r)!}$$",
+        note: "並べる順序を区別するなら順列 P、区別しないなら組合せ C を使います。"
+      },
+      {
+        id: "ma-prob-2",
+        field: "数A",
+        unit: "場合の数と確率",
+        title: "反復試行の確率・条件付き確率",
+        latex: "$$P = {}_n\\mathrm{C}_r p^r (1-p)^{n-r}, \\quad P_A(B) = \\frac{P(A \\cap B)}{P(A)}$$",
+        note: "1回の試行で確率 p の事象が n 回中ちょうど r 回起こる確率。"
+      },
+      {
+        id: "ma-geo-1",
+        field: "数A",
+        unit: "図形の性質",
+        title: "チェバの定理とメネラウスの定理",
+        latex: "$$\\frac{AR}{RB} \\cdot \\frac{BP}{PC} \\cdot \\frac{CQ}{QA} = 1$$",
+        note: "頂点→分点→頂点→分点→頂点→分点の順で一周すると積が 1 になります。"
+      },
+      {
+        id: "ma-geo-2",
+        field: "数A",
+        unit: "図形の性質",
+        title: "三角形の内接円の半径と面積",
+        latex: "$$S = \\frac{1}{2}r(a + b + c)$$",
+        note: "3辺の長さ a, b, c と面積 S から内接円の半径 r を求める定番公式です。"
+      },
+      {
+        id: "ma-int-1",
+        field: "数A",
+        unit: "整数の性質",
+        title: "約数の個数と総和",
+        latex: "$$N = p^a q^b \\implies \\text{個数} = (a+1)(b+1), \\quad \\text{総和} = (1+p+\\cdots+p^a)(1+q+\\cdots+q^b)$$",
+        note: "素因数分解の指数にそれぞれ 1 を足して掛け合わせます。"
+      },
+
+      // ==================== 数II ====================
+      {
+        id: "m2-alg-1",
+        field: "数II",
+        unit: "式と証明・複素数",
+        title: "二項定理と相加・相乗平均の関係",
+        latex: "$$(a+b)^n = \\sum_{r=0}^{n} {}_n\\mathrm{C}_r a^{n-r}b^r, \\quad \\frac{a+b}{2} \\ge \\sqrt{ab} \\ (a>0, b>0)$$",
+        note: "相加・相乗平均の等号成立条件は a = b です（最小値問題で必須）。"
+      },
+      {
+        id: "m2-alg-2",
+        field: "数II",
+        unit: "式と証明・複素数",
+        title: "2次方程式の解と係数の関係",
+        latex: "$$ax^2 + bx + c = 0 \\ \\text{の2解を}\\ \\alpha, \\beta \\ \\text{とすると：} \\quad \\alpha + \\beta = -\\frac{b}{a}, \\quad \\alpha\\beta = \\frac{c}{a}$$",
+        note: "対称式の値や2解の符号判定で頻繁に利用します。"
+      },
+      {
+        id: "m2-geo-1",
+        field: "数II",
+        unit: "図形と方程式",
+        title: "点と直線の距離の公式",
+        latex: "$$\\text{点 }(x_1, y_1)\\text{ と直線 }ax+by+c=0\\text{ の距離：} \\quad d = \\frac{|ax_1 + by_1 + c|}{\\sqrt{a^2 + b^2}}$$",
+        note: "円の中心と直線の距離を求めて接線条件を調べるときに欠かせません。"
+      },
+      {
+        id: "m2-trig-1",
+        field: "数II",
+        unit: "三角関数",
+        title: "三角関数の加法定理",
+        latex: "$$\\sin(\\alpha \\pm \\beta) = \\sin\\alpha\\cos\\beta \\pm \\cos\\alpha\\sin\\beta$$ $$\\cos(\\alpha \\pm \\beta) = \\cos\\alpha\\cos\\beta \\mp \\sin\\alpha\\sin\\beta$$",
+        note: "2倍角・半角・和積の公式はすべてここから導けます。"
+      },
+      {
+        id: "m2-trig-2",
+        field: "数II",
+        unit: "三角関数",
+        title: "2倍角の公式と三角関数の合成",
+        latex: "$$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha, \\quad \\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha = 1 - 2\\sin^2\\alpha = 2\\cos^2\\alpha - 1$$ $$a\\sin\\theta + b\\cos\\theta = \\sqrt{a^2+b^2}\\sin(\\theta + \\alpha)$$",
+        note: "合成の角 α は cos α = a/√(a^2+b^2), sin α = b/√(a^2+b^2) を満たす角です。"
+      },
+      {
+        id: "m2-exp-1",
+        field: "数II",
+        unit: "指数関数・対数関数",
+        title: "対数の基本性質と底の変換公式",
+        latex: "$$\\log_a MN = \\log_a M + \\log_a N, \\quad \\log_a \\frac{M}{N} = \\log_a M - \\log_a N, \\quad \\log_a b = \\frac{\\log_c b}{\\log_c a}$$",
+        note: "真数条件（M > 0, N > 0）と底の条件（a > 0, a ≠ 1）を常に確認します。"
+      },
+      {
+        id: "m2-calc-1",
+        field: "数II",
+        unit: "微分法と積分法",
+        title: "放物線と直線で囲まれた面積（1/6公式）",
+        latex: "$$\\int_{\\alpha}^{\\beta} (x - \\alpha)(x - \\beta)\\,dx = -\\frac{1}{6}(\\beta - \\alpha)^3$$",
+        note: "放物線 y = ax^2 + bx + c と直線（または2放物線）の交点 α, β 間の面積は |a|/6 (β-α)^3 です。"
+      },
+
+      // ==================== 数B ====================
+      {
+        id: "mb-seq-1",
+        field: "数B",
+        unit: "数列",
+        title: "等差数列の一般項と和",
+        latex: "$$a_n = a + (n-1)d, \\quad S_n = \\frac{1}{2}n(a + l) = \\frac{1}{2}n\\{2a + (n-1)d\\}$$",
+        note: "初項 a、公差 d、末項 l、項数 n の等差数列の公式です。"
+      },
+      {
+        id: "mb-seq-2",
+        field: "数B",
+        unit: "数列",
+        title: "等比数列の一般項と和（r ≠ 1）",
+        latex: "$$a_n = ar^{n-1}, \\quad S_n = \\frac{a(1 - r^n)}{1 - r} = \\frac{a(r^n - 1)}{r - 1}$$",
+        note: "公比 r = 1 のときは S_n = na となる点に注意しましょう。"
+      },
+      {
+        id: "mb-seq-3",
+        field: "数B",
+        unit: "数列",
+        title: "シグマ（Σ）の累乗和の公式",
+        latex: "$$\\sum_{k=1}^{n} k = \\frac{1}{2}n(n+1), \\quad \\sum_{k=1}^{n} k^2 = \\frac{1}{6}n(n+1)(2n+1), \\quad \\sum_{k=1}^{n} k^3 = \\left\\{\\frac{1}{2}n(n+1)\\right\\}^2$$",
+        note: "3乗の和は1乗の和の2乗に等しくなります。"
+      },
+      {
+        id: "mb-stat-1",
+        field: "数B",
+        unit: "統計的な推測",
+        title: "二項分布 B(n, p) と母平均の95%信頼区間",
+        latex: "$$E(X) = np, \\quad V(X) = np(1-p), \\quad \\bar{X} - 1.96\\frac{\\sigma}{\\sqrt{n}} \\le m \\le \\bar{X} + 1.96\\frac{\\sigma}{\\sqrt{n}}$$",
+        note: "標準正規分布における95%の境界値 1.96 は頻出の数値です。"
+      },
+
+      // ==================== 数C ====================
+      {
+        id: "mc-vec-1",
+        field: "数C",
+        unit: "ベクトル",
+        title: "ベクトルの内積（定義と成分表示）",
+        latex: "$$\\vec{a} \\cdot \\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta = a_1 b_1 + a_2 b_2 \\ (+ a_3 b_3)$$",
+        note: "垂直条件は「内積 = 0」、なす角 θ を求めるときは定義と成分を等号で結びます。"
+      },
+      {
+        id: "mc-vec-2",
+        field: "数C",
+        unit: "ベクトル",
+        title: "位置ベクトル（内分点・三角形の重心）",
+        latex: "$$\\vec{p} = \\frac{n\\vec{a} + m\\vec{b}}{m + n}, \\quad \\vec{g} = \\frac{\\vec{a} + \\vec{b} + \\vec{c}}{3}$$",
+        note: "線分 AB を m:n に内分する点は係数がクロス（n と m が逆）になることに注意。"
+      },
+      {
+        id: "mc-cplx-1",
+        field: "数C",
+        unit: "複素数平面",
+        title: "極形式とド・モアブルの定理",
+        latex: "$$z = r(\\cos\\theta + i\\sin\\theta) \\implies z^n = r^n(\\cos n\\theta + i\\sin n\\theta)$$",
+        note: "複素数の積は「絶対値の積・偏角の和」、商は「絶対値の商・偏角の差」になります。"
+      },
+      {
+        id: "mc-curve-1",
+        field: "数C",
+        unit: "式と曲線（2次曲線）",
+        title: "楕円と双曲線の標準形",
+        latex: "$$\\text{楕円：}\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1, \\quad \\text{双曲線：}\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1 \\ \\left(\\text{漸近線 } y = \\pm\\frac{b}{a}x\\right)$$",
+        note: "楕円の焦点は c = √(a^2 - b^2)（a > b > 0）、双曲線の焦点は c = √(a^2 + b^2) です。"
+      },
+
+      // ==================== 数III ====================
+      {
+        id: "m3-lim-1",
+        field: "数III",
+        unit: "極限",
+        title: "無限等比級数の収束条件と和",
+        latex: "$$\\sum_{n=1}^{\\infty} ar^{n-1} = \\frac{a}{1 - r} \\quad (|r| < 1 \\text{ のとき収束})$$",
+        note: "初項 a = 0 のときは r の値にかかわらず 0 に収束します。"
+      },
+      {
+        id: "m3-lim-2",
+        field: "数III",
+        unit: "極限",
+        title: "三角関数の極限と自然対数の底 e",
+        latex: "$$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1, \\quad \\lim_{x \\to 0} (1 + x)^{\\frac{1}{x}} = \\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n = e$$",
+        note: "角度 x は必ずラジアン（弧度法）で表されている必要があります。"
+      },
+      {
+        id: "m3-diff-1",
+        field: "数III",
+        unit: "微分法",
+        title: "積の微分法・商の微分法・合成関数の微分",
+        latex: "$$\\{f(x)g(x)\\}' = f'(x)g(x) + f(x)g'(x), \\quad \\left\\{\\frac{f(x)}{g(x)}\\right\\}' = \\frac{f'(x)g(x) - f(x)g'(x)}{\\{g(x)\\}^2}$$",
+        note: "合成関数 y = f(g(x)) の微分は dy/dx = (dy/du)・(du/dx) = f'(g(x))g'(x) です。"
+      },
+      {
+        id: "m3-diff-2",
+        field: "数III",
+        unit: "微分法",
+        title: "べき乗・無理関数の導関数",
+        latex: "$$(x^\\alpha)' = \\alpha x^{\\alpha - 1}, \\quad (\\sqrt{x})' = \\frac{1}{2\\sqrt{x}}, \\quad \\left(\\frac{1}{x}\\right)' = -\\frac{1}{x^2}$$",
+        note: "任意の実数 α に対して (x^α)' = α x^(α-1) が成り立ちます。"
+      },
+      {
+        id: "m3-diff-3",
+        field: "数III",
+        unit: "微分法",
+        title: "三角関数の導関数",
+        latex: "$$(\\sin x)' = \\cos x, \\quad (\\cos x)' = -\\sin x, \\quad (\\tan x)' = \\frac{1}{\\cos^2 x}$$",
+        note: "cos x を微分するとマイナスが付く点に注意しましょう。"
+      },
+      {
+        id: "m3-diff-4",
+        field: "数III",
+        unit: "微分法",
+        title: "指数関数・対数関数の導関数",
+        latex: "$$(e^x)' = e^x, \\quad (a^x)' = a^x \\log a, \\quad (\\log |x|)' = \\frac{1}{x}, \\quad (\\log_a |x|)' = \\frac{1}{x \\log a}$$",
+        note: "e^x は微分しても形が変わらない特別な関数です。"
+      },
+      {
+        id: "m3-diff-5",
+        field: "数III",
+        unit: "微分法",
+        title: "媒介変数表示・逆関数の微分法",
+        latex: "$$\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}, \\quad \\frac{dx}{dy} = \\frac{1}{dy/dx}$$",
+        note: "x = f(t), y = g(t) と表される曲線や逆関数の傾きを求めるときに使います。"
+      },
+      {
+        id: "m3-int-1",
+        field: "数III",
+        unit: "積分法",
+        title: "べき乗・指数関数の不定積分（Cは積分定数）",
+        latex: "$$\\int x^\\alpha\\,dx = \\frac{1}{\\alpha+1}x^{\\alpha+1} + C \\ (\\alpha \\neq -1), \\quad \\int \\frac{1}{x}\\,dx = \\log|x| + C$$ $$\\int e^x\\,dx = e^x + C, \\quad \\int a^x\\,dx = \\frac{a^x}{\\log a} + C$$",
+        note: "α = -1 のときだけ 1/x の積分となり対数関数 log|x| が現れます。"
+      },
+      {
+        id: "m3-int-2",
+        field: "数III",
+        unit: "積分法",
+        title: "三角関数の不定積分",
+        latex: "$$\\int \\sin x\\,dx = -\\cos x + C, \\quad \\int \\cos x\\,dx = \\sin x + C$$ $$\\int \\frac{1}{\\cos^2 x}\\,dx = \\tan x + C, \\quad \\int \\frac{1}{\\sin^2 x}\\,dx = -\\frac{1}{\\tan x} + C$$",
+        note: "微分と符号が逆になるため、sin x の積分は -cos x になります。"
+      },
+      {
+        id: "m3-int-3",
+        field: "数III",
+        unit: "積分法",
+        title: "分数関数の不定積分（分子が分母の微分型）",
+        latex: "$$\\int \\frac{f'(x)}{f(x)}\\,dx = \\log|f(x)| + C, \\quad \\int \\tan x\\,dx = -\\log|\\cos x| + C$$",
+        note: "tan x = sin x / cos x = - (cos x)' / cos x と見ることで即座に積分できます。"
+      },
+      {
+        id: "m3-int-4",
+        field: "数III",
+        unit: "積分法",
+        title: "log x の不定積分（部分積分の基本）",
+        latex: "$$\\int \\log x\\,dx = x\\log x - x + C$$",
+        note: "1 × log x とみなして部分積分すると導けます。頻出なので公式として覚えておくと非常に便利です。"
+      },
+      {
+        id: "m3-int-5",
+        field: "数III",
+        unit: "積分法",
+        title: "部分積分法と置換積分の定番パターン",
+        latex: "$$\\int f(x)g'(x)\\,dx = f(x)g(x) - \\int f'(x)g(x)\\,dx$$ $$\\int f(ax+b)\\,dx = \\frac{1}{a}F(ax+b) + C \\quad (F'(x) = f(x))$$",
+        note: "1次式 ax+b の合成は係数 1/a を前に出すだけで素早く積分できます。"
+      },
+      {
+        id: "m3-int-6",
+        field: "数III",
+        unit: "積分法",
+        title: "定積分と回転体の体積（x軸まわり）",
+        latex: "$$V = \\pi \\int_{a}^{b} \\{f(x)\\}^2\\,dx$$",
+        note: "曲線 y = f(x) と x 軸、2直線 x = a, x = b で囲まれた部分を x 軸のまわりに1回転させた体積です。"
+      },
+
+      // ==================== 物理基礎：力学 ====================
+      {
+        id: "pb-mech-1",
+        field: "物理基礎:力学",
+        unit: "運動の表し方",
+        title: "等加速度直線運動の3公式",
+        latex: "$$v = v_0 + at, \\quad x = v_0 t + \\frac{1}{2}at^2, \\quad v^2 - v_0^2 = 2ax$$",
+        note: "初速度 v₀、加速度 a、時間 t、変位 x の関係。時間 t が不要な問題では第3式を使います。"
+      },
+      {
+        id: "pb-mech-2",
+        field: "物理基礎:力学",
+        unit: "運動の表し方",
+        title: "自由落下と鉛直投げ上げ",
+        latex: "$$\\text{自由落下：}v = gt, \\ y = \\frac{1}{2}gt^2, \\quad \\text{鉛直投げ上げ：}v = v_0 - gt, \\ y = v_0 t - \\frac{1}{2}gt^2$$",
+        note: "鉛直投げ上げでは上向きを正にとると加速度は -g になります（最高点では v = 0）。"
+      },
+      {
+        id: "pb-mech-3",
+        field: "物理基礎:力学",
+        unit: "さまざまな力と運動方程式",
+        title: "フックの法則・浮力・摩擦力",
+        latex: "$$F = kx, \\quad F_{\\text{浮力}} = \\rho V g, \\quad F_0 = \\mu N, \\quad F' = \\mu' N$$",
+        note: "浮力は押しのけた流体の重さに等しく、最大摩擦力 F₀ は垂直抗力 N と静止摩擦係数 μ の積です。"
+      },
+      {
+        id: "pb-mech-4",
+        field: "物理基礎:力学",
+        unit: "さまざまな力と運動方程式",
+        title: "運動の法則（運動方程式）",
+        latex: "$$m\\vec{a} = \\vec{F}$$",
+        note: "質量 m の物体に生じる加速度 a は合力 F に比例し、質量に反比例します。"
+      },
+      {
+        id: "pb-mech-5",
+        field: "物理基礎:力学",
+        unit: "仕事と力学的エネルギー",
+        title: "仕事と仕事率",
+        latex: "$$W = Fx\\cos\\theta, \\quad P = \\frac{W}{t} = Fv$$",
+        note: "力の向きと移動の向きが垂直（θ = 90°）のとき、仕事は W = 0 になります。"
+      },
+      {
+        id: "pb-mech-6",
+        field: "物理基礎:力学",
+        unit: "仕事と力学的エネルギー",
+        title: "力学的エネルギー保存則",
+        latex: "$$\\frac{1}{2}mv^2 + mgh + \\frac{1}{2}kx^2 = \\text{一定}$$",
+        note: "重力と弾性力（保存力）のみが仕事をするとき、運動・重力・弾性エネルギーの和が保存されます。"
+      },
+
+      // ==================== 物理基礎：熱力学 ====================
+      {
+        id: "pb-therm-1",
+        field: "物理基礎:熱力学",
+        unit: "熱と温度・熱量の保存",
+        title: "絶対温度と熱量の計算（熱容量・比熱）",
+        latex: "$$T = t + 273, \\quad Q = C\\Delta T = mc\\Delta T$$",
+        note: "質量 m、比熱 c、温度変化 ΔT のとき物体が得失する熱量 Q。高温物体が失った熱量 = 低温物体が得た熱量。"
+      },
+      {
+        id: "pb-therm-2",
+        field: "物理基礎:熱力学",
+        unit: "熱力学第1法則と熱効率",
+        title: "熱力学第1法則と熱効率",
+        latex: "$$\\Delta U = Q + W, \\quad e = \\frac{W'}{Q_1} = \\frac{Q_1 - Q_2}{Q_1} = 1 - \\frac{Q_2}{Q_1}$$",
+        note: "内部エネルギーの変化 ΔU は、吸収した熱量 Q と外部からされた仕事 W の和に等しくなります。"
+      },
+
+      // ==================== 物理基礎：波動 ====================
+      {
+        id: "pb-wave-1",
+        field: "物理基礎:波動",
+        unit: "波の基本性質",
+        title: "波の基本式（速さ・振動数・波長）",
+        latex: "$$f = \\frac{1}{T}, \\quad v = f\\lambda = \\frac{\\lambda}{T}$$",
+        note: "周期 T の逆数が振動数 f [Hz]。波が別の媒質へ進んでも振動数 f は変化しません。"
+      },
+      {
+        id: "pb-wave-2",
+        field: "物理基礎:波動",
+        unit: "弦の振動と気柱の共鳴",
+        title: "弦の固有振動（定常波）",
+        latex: "$$\\lambda_n = \\frac{2l}{n}, \\quad f_n = \\frac{n}{2l}v = \\frac{n}{2l}\\sqrt{\\frac{S}{\\rho}} \\quad (n = 1, 2, 3, \\dots)$$",
+        note: "長さ l の弦の両端は必ず節になり、n 倍振動では腹の数が n 個できます。"
+      },
+      {
+        id: "pb-wave-3",
+        field: "物理基礎:波動",
+        unit: "弦の振動と気柱の共鳴",
+        title: "開管と閉管の気柱の共鳴",
+        latex: "$$\\text{開管：}\\lambda_n = \\frac{2l}{n} \\ (n=1,2,3,\\dots), \\quad \\text{閉管：}\\lambda_m = \\frac{4l}{m} \\ (m=1,3,5,\\dots)$$",
+        note: "開口端は腹、閉口端は節になるため、閉管では奇数倍の固有振動のみが生じます。"
+      },
+
+      // ==================== 物理基礎：電磁気 ====================
+      {
+        id: "pb-em-1",
+        field: "物理基礎:電磁気",
+        unit: "電流と電気抵抗",
+        title: "オームの法則と抵抗率",
+        latex: "$$I = \\frac{q}{t}, \\quad V = RI, \\quad R = \\rho\\frac{l}{S}$$",
+        note: "抵抗値 R は導線の長さ l に比例し、断面積 S に反比例します（ρ：抵抗率）。"
+      },
+      {
+        id: "pb-em-2",
+        field: "物理基礎:電磁気",
+        unit: "電流と電気抵抗",
+        title: "抵抗の直列接続と並列接続",
+        latex: "$$\\text{直列：}R = R_1 + R_2, \\quad \\text{並列：}\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2}$$",
+        note: "並列接続では合成抵抗 R はもとのどの抵抗よりも小さくなります。"
+      },
+      {
+        id: "pb-em-3",
+        field: "物理基礎:電磁気",
+        unit: "電力・電力量と交流",
+        title: "電力・ジュール熱と交流の実効値",
+        latex: "$$P = IV = I^2 R = \\frac{V^2}{R}, \\quad Q = IVt, \\quad I_e = \\frac{I_0}{\\sqrt{2}}, \\ V_e = \\frac{V_0}{\\sqrt{2}}$$",
+        note: "交流の電圧・電流の実効値は最大値（I₀, V₀）を √2 で割った値になります。"
+      },
+
+      // ==================== 物理基礎：原子 ====================
+      {
+        id: "pb-atom-1",
+        field: "物理基礎:原子",
+        unit: "放射線と原子核の基礎",
+        title: "放射性崩壊と半減期・質量とエネルギーの等価性",
+        latex: "$$N = N_0 \\left(\\frac{1}{2}\\right)^{\\frac{t}{T}}, \\quad E = \\Delta m c^2$$",
+        note: "半減期 T ごとに原子核の個数は半分になり、質量欠損 Δm に光速 c の2乗を掛けるとエネルギーになります。"
+      },
+
+      // ==================== 物理：力学 ====================
+      {
+        id: "pa-mech-1",
+        field: "物理:力学",
+        unit: "平面内の運動と剛体のつりあい",
+        title: "斜方投射の変位と速度",
+        latex: "$$x = (v_0\\cos\\theta)t, \\quad y = (v_0\\sin\\theta)t - \\frac{1}{2}gt^2$$",
+        note: "水平方向は等速直線運動、鉛直方向は鉛直投げ上げ運動に分解して考えます。"
+      },
+      {
+        id: "pa-mech-2",
+        field: "物理:力学",
+        unit: "平面内の運動と剛体のつりあい",
+        title: "力のモーメントと剛体のつりあい・重心",
+        latex: "$$M = Fl\\sin\\theta, \\quad x_G = \\frac{m_1 x_1 + m_2 x_2}{m_1 + m_2}$$",
+        note: "剛体が静止する条件は「合力が 0」かつ「任意の点まわりの力のモーメントの和が 0」です。"
+      },
+      {
+        id: "pa-mech-3",
+        field: "物理:力学",
+        unit: "運動量と力積",
+        title: "運動量と力積・運動量保存則・反発係数",
+        latex: "$$m\\vec{v}' - m\\vec{v} = \\vec{F}\\Delta t, \\quad m_1\\vec{v}_1 + m_2\\vec{v}_2 = m_1\\vec{v}_1' + m_2\\vec{v}_2', \\quad e = -\\frac{v_1' - v_2'}{v_1 - v_2}$$",
+        note: "外力の合力が 0 のとき全運動量が保存されます。弾性衝突では e = 1 です。"
+      },
+      {
+        id: "pa-mech-4",
+        field: "物理:力学",
+        unit: "円運動・単振動・万有引力",
+        title: "等速円運動の加速度と向心力",
+        latex: "$$v = r\\omega, \\quad T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi r}{v}, \\quad a = r\\omega^2 = \\frac{v^2}{r}, \\quad F = mr\\omega^2 = m\\frac{v^2}{r}$$",
+        note: "加速度と向心力は常に円の中心向きに働きます。"
+      },
+      {
+        id: "pa-mech-5",
+        field: "物理:力学",
+        unit: "円運動・単振動・万有引力",
+        title: "単振動の式と周期（ばね振り子・単振り子）",
+        latex: "$$x = A\\sin\\omega t, \\quad a = -\\omega^2 x, \\quad T_{\\text{ばね}} = 2\\pi\\sqrt{\\frac{m}{k}}, \\quad T_{\\text{単振り子}} = 2\\pi\\sqrt{\\frac{l}{g}}$$",
+        note: "復元力 F = -Kx が働くとき角振動数は ω = √(K/m)、周期は T = 2π/ω となります。"
+      },
+      {
+        id: "pa-mech-6",
+        field: "物理:力学",
+        unit: "円運動・単振動・万有引力",
+        title: "万有引力と万有引力による位置エネルギー",
+        latex: "$$F = G\\frac{Mm}{r^2}, \\quad U = -G\\frac{Mm}{r}, \\quad \\frac{T^2}{a^3} = \\text{一定}$$",
+        note: "無限遠を基準（U = 0）にとるため、万有引力の位置エネルギーは負の値をとります。"
+      },
+
+      // ==================== 物理：熱力学 ====================
+      {
+        id: "pa-therm-1",
+        field: "物理:熱力学",
+        unit: "気体の状態方程式と分子運動論",
+        title: "理想気体の状態方程式と気体の内部エネルギー",
+        latex: "$$PV = nRT = NkT, \\quad \\frac{1}{2}m\\overline{v^2} = \\frac{3}{2}kT, \\quad U = \\frac{3}{2}nRT$$",
+        note: "単原子分子理想気体の内部エネルギー U は絶対温度 T のみに比例します。"
+      },
+      {
+        id: "pa-therm-2",
+        field: "物理:熱力学",
+        unit: "気体の状態変化とモル比熱",
+        title: "マイヤーの関係とポアソンの法則（断熱変化）",
+        latex: "$$C_p - C_v = R, \\quad PV^\\gamma = \\text{一定}, \\quad TV^{\\gamma-1} = \\text{一定} \\quad \\left(\\gamma = \\frac{C_p}{C_v}\\right)$$",
+        note: "単原子分子理想気体では定積モル比熱 Cᵥ = 3/2 R、定圧モル比熱 Cₚ = 5/2 R、比熱比 γ = 5/3 です。"
+      },
+
+      // ==================== 物理：波動 ====================
+      {
+        id: "pa-wave-1",
+        field: "物理:波動",
+        unit: "正弦波の式とドップラー効果",
+        title: "正弦波の変位の式と音のドップラー効果",
+        latex: "$$y(x, t) = A\\sin 2\\pi\\left(\\frac{t}{T} - \\frac{x}{\\lambda}\\right), \\quad f' = \\frac{V - v_o}{V - v_s}f$$",
+        note: "ドップラー効果は音源から観測者へ向かう向きを正として速度 vₛ, vₒ を代入します。"
+      },
+      {
+        id: "pa-wave-2",
+        field: "物理:波動",
+        unit: "光の屈折・干渉と回折",
+        title: "屈折の法則（スネルの法則）とレンズの写像公式",
+        latex: "$$\\frac{\\sin i}{\\sin r} = \\frac{v_1}{v_2} = \\frac{\\lambda_1}{\\lambda_2} = n_{12}, \\quad \\frac{1}{a} + \\frac{1}{b} = \\frac{1}{f}$$",
+        note: "凸レンズは f > 0、凹レンズは f < 0。実像は b > 0、虚像は b < 0 として扱います。"
+      },
+      {
+        id: "pa-wave-3",
+        field: "物理:波動",
+        unit: "光の屈折・干渉と回折",
+        title: "ヤングの実験と回折格子の干渉条件",
+        latex: "$$\\text{ヤングの明線間隔：}\\Delta x = \\frac{L\\lambda}{d}, \\quad \\text{回折格子の明線：}d\\sin\\theta = m\\lambda \\ (m = 0, 1, 2, \\dots)$$",
+        note: "光路差が半波長の偶数倍（mλ）で強め合い、奇数倍（(m+1/2)λ）で弱め合います。"
+      },
+
+      // ==================== 物理：電磁気 ====================
+      {
+        id: "pa-em-1",
+        field: "物理:電磁気",
+        unit: "静電気力・電場・電位とコンデンサー",
+        title: "クーロンの法則と点電荷の電場・電位",
+        latex: "$$F = k_0\\frac{|q_1 q_2|}{r^2}, \\quad E = k_0\\frac{|Q|}{r^2} = \\frac{V}{d}, \\quad V = k_0\\frac{Q}{r}$$",
+        note: "電場 E はベクトル量（向きあり）、電位 V はスカラー量（正負の符号を含めて足し算）です。"
+      },
+      {
+        id: "pa-em-2",
+        field: "物理:電磁気",
+        unit: "静電気力・電場・電位とコンデンサー",
+        title: "コンデンサーの電気容量と静電エネルギー",
+        latex: "$$Q = CV, \\quad C = \\varepsilon\\frac{S}{d}, \\quad U = \\frac{1}{2}QV = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C}$$",
+        note: "孤立した極板間では電気量 Q が保存され、電池に接続したままでは電圧 V が一定に保たれます。"
+      },
+      {
+        id: "pa-em-3",
+        field: "物理:電磁気",
+        unit: "電流と磁場・ローレンツ力",
+        title: "電流がつくる磁場とローレンツ力",
+        latex: "$$H_{\\text{直線}} = \\frac{I}{2\\pi r}, \\quad H_{\\text{円形}} = \\frac{I}{2r}, \\quad H_{\\text{ソレノイド}} = nI, \\quad f = qvB\\sin\\theta$$",
+        note: "磁束密度 B = μH。荷電粒子が磁場に垂直に入射すると等速円運動を行います。"
+      },
+      {
+        id: "pa-em-4",
+        field: "物理:電磁気",
+        unit: "電磁誘導と交流回路",
+        title: "電磁誘導の法則とリアクタンス・共振周波数",
+        latex: "$$V = -N\\frac{\\Delta\\Phi}{\\Delta t}, \\quad V = -L\\frac{\\Delta I}{\\Delta t}, \\quad X_L = \\omega L, \\quad X_C = \\frac{1}{\\omega C}, \\quad f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$$",
+        note: "誘導起電力は磁束の変化を妨げる向きに生じます（レンツの法則）。"
+      },
+
+      // ==================== 物理：原子 ====================
+      {
+        id: "pa-atom-1",
+        field: "物理:原子",
+        unit: "電子と光（光電効果・コンプトン効果）",
+        title: "光電効果の式とド・ブロイ波長（物質波）",
+        latex: "$$K_{\\max} = h\\nu - W = h\\nu - h\\nu_0 = eV_0, \\quad \\lambda = \\frac{h}{p} = \\frac{h}{mv}$$",
+        note: "限界振動数 ν₀ 以上の光を当てたときのみ光電子が飛び出します（h：プランク定数）。"
+      },
+      {
+        id: "pa-atom-2",
+        field: "物理:原子",
+        unit: "原子構造と原子核反応",
+        title: "ボーアの水素原子モデル（量子条件・振動数条件）",
+        latex: "$$2\\pi r = n\\frac{h}{mv} \\ (n=1,2,3,\\dots), \\quad h\\nu = E_n - E_{n'}$$",
+        note: "軌道周長 2πr が物質波の波長 λ = h/(mv) の整数倍になるとき定常状態をとります。"
+      }
+    ];
+
+    // =========================================================================
+    // 3. アプリケーション状態管理 & DOM参照
+    // =========================================================================
+    const state = {
+      step: "subjects",          // "subjects" | "math-fields" | "physics-courses" | "physics-fields" | "units" | "formulas"
+      selectedSubject: null,     // "math" | "physics"
+      selectedPhysicsCourse: null, // "physics-basic" | "physics-adv"
+      selectedField: null,       // FIELD_MAP のキー（例: "数I", "物理基礎:力学", "物理:電磁気"）
+      selectedUnit: "ALL",       // 選択中の単元名 または "ALL"
+      memorizeMode: false,       // 暗記モード ON/OFF
+      revealedIds: new Set()     // 暗記モード中に一時表示した公式ID
+    };
+
+    const headerLogoIcon = document.getElementById("headerLogoIcon");
+    const headerTitle = document.getElementById("headerTitle");
+    const headerSubtitle = document.getElementById("headerSubtitle");
+
+    const subjectSelectionView = document.getElementById("subjectSelectionView");
+    const fieldSelectionView = document.getElementById("fieldSelectionView");
+    const physicsCourseView = document.getElementById("physicsCourseView");
+    const physicsFieldView = document.getElementById("physicsFieldView");
+    const unitSelectionView = document.getElementById("unitSelectionView");
+    const formulaListView = document.getElementById("formulaListView");
+
+    const subjectCardsGrid = document.getElementById("subjectCardsGrid");
+    const fieldCardsGrid = document.getElementById("fieldCardsGrid");
+    const physicsCourseCardsGrid = document.getElementById("physicsCourseCardsGrid");
+    const physicsCourseIndicator = document.getElementById("physicsCourseIndicator");
+    const physicsFieldCardsGrid = document.getElementById("physicsFieldCardsGrid");
+
+    const unitStepBreadcrumbPrefix = document.getElementById("unitStepBreadcrumbPrefix");
+    const unitStepBreadcrumbField = document.getElementById("unitStepBreadcrumbField");
+    const unitSelectionBanner = document.getElementById("unitSelectionBanner");
+    const unitSelectionHeading = document.getElementById("unitSelectionHeading");
+    const unitSelectionSub = document.getElementById("unitSelectionSub");
+    const viewAllInFieldCount = document.getElementById("viewAllInFieldCount");
+    const unitButtonsGrid = document.getElementById("unitButtonsGrid");
+
+    const formulaViewFieldBadge = document.getElementById("formulaViewFieldBadge");
+    const formulaViewHeading = document.getElementById("formulaViewHeading");
+    const quickUnitFilterBar = document.getElementById("quickUnitFilterBar");
+    const visibleFormulaCount = document.getElementById("visibleFormulaCount");
+    const formulaGrid = document.getElementById("formulaGrid");
+    const emptyState = document.getElementById("emptyState");
+
+    const memorizeModeBtn = document.getElementById("memorizeModeBtn");
+    const memorizeBanner = document.getElementById("memorizeBanner");
+    const revealAllTempBtn = document.getElementById("revealAllTempBtn");
+
+    // =========================================================================
+    // 4. 画面遷移・ヘッダー同期・描画ロジック
+    // =========================================================================
+    function updateHeaderBrand() {
+      if (state.selectedSubject === "physics") {
+        headerLogoIcon.textContent = "Φ";
+        headerLogoIcon.className = "w-10 h-10 rounded-xl bg-teal-500 group-hover:bg-teal-400 text-white flex items-center justify-center font-extrabold text-xl shadow-md transition-colors";
+        headerTitle.textContent = "物理公式集";
+        headerSubtitle.textContent = "物理基礎・物理（力学・熱力学・波動・電磁気・原子）";
+      } else if (state.selectedSubject === "math") {
+        headerLogoIcon.textContent = "∑";
+        headerLogoIcon.className = "w-10 h-10 rounded-xl bg-indigo-500 group-hover:bg-indigo-400 text-white flex items-center justify-center font-extrabold text-xl shadow-md transition-colors";
+        headerTitle.textContent = "数学公式集";
+        headerSubtitle.textContent = "中学数学・数I・数A・数II・数B・数C・数III";
+      } else {
+        headerLogoIcon.textContent = "∑";
+        headerLogoIcon.className = "w-10 h-10 rounded-xl bg-indigo-500 group-hover:bg-indigo-400 text-white flex items-center justify-center font-extrabold text-xl shadow-md transition-colors";
+        headerTitle.textContent = "数学・物理 公式集";
+        headerSubtitle.textContent = "教科・分野・単元別に整理された公式集";
+      }
+    }
+
+    function switchStep(nextStep) {
+      state.step = nextStep;
+      if (nextStep === "subjects") {
+        state.selectedSubject = null;
+        state.selectedPhysicsCourse = null;
+        state.selectedField = null;
+      }
+      updateHeaderBrand();
+
+      subjectSelectionView.classList.toggle("hidden", nextStep !== "subjects");
+      fieldSelectionView.classList.toggle("hidden", nextStep !== "math-fields");
+      physicsCourseView.classList.toggle("hidden", nextStep !== "physics-courses");
+      physicsFieldView.classList.toggle("hidden", nextStep !== "physics-fields");
+      unitSelectionView.classList.toggle("hidden", nextStep !== "units");
+      formulaListView.classList.toggle("hidden", nextStep !== "formulas");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // 画面0：教科選択ボタン（数学・物理）を描画
+    function renderSubjectCards() {
+      subjectCardsGrid.innerHTML = SUBJECT_CONFIG.map(sub => {
+        return `
+          <button
+            type="button"
+            data-action="choose-subject"
+            data-subject="${sub.id}"
+            style="--btn-glow: ${sub.glow};"
+            class="field-framed-btn group ${sub.cardBg} text-white rounded-full w-36 h-36 sm:w-44 sm:h-44 flex items-center justify-center transition-all duration-300 hover:-translate-y-2 hover:scale-105 active:scale-95 focus:outline-none"
+          >
+            <span class="relative z-10 text-2xl sm:text-3xl font-black tracking-widest drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] select-none">${sub.name}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    // 画面1A：数学の7つの丸い分野選択ボタンを描画
+    function renderMathFieldCards() {
+      fieldCardsGrid.innerHTML = MATH_FIELD_CONFIG.map(cfg => {
+        return `
+          <button
+            type="button"
+            data-action="choose-field"
+            data-field="${cfg.key}"
+            style="--btn-glow: ${cfg.glow};"
+            class="field-framed-btn group ${cfg.cardBg} text-white rounded-full w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center transition-all duration-300 hover:-translate-y-2 hover:scale-105 active:scale-95 focus:outline-none"
+          >
+            <span class="relative z-10 text-xl sm:text-2xl font-black tracking-wider drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] select-none">${cfg.name}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    // 画面1B：物理の課程選択ボタン（物理基礎・物理）を描画
+    function renderPhysicsCourseCards() {
+      physicsCourseCardsGrid.innerHTML = PHYSICS_COURSE_CONFIG.map(course => {
+        return `
+          <button
+            type="button"
+            data-action="choose-physics-course"
+            data-course="${course.id}"
+            style="--btn-glow: ${course.glow};"
+            class="field-framed-btn group ${course.cardBg} text-white rounded-full w-36 h-36 sm:w-44 sm:h-44 flex items-center justify-center transition-all duration-300 hover:-translate-y-2 hover:scale-105 active:scale-95 focus:outline-none"
+          >
+            <span class="relative z-10 text-2xl sm:text-3xl font-black tracking-wider drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] select-none">${course.name}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    // 画面1C：物理の5分野選択ボタン（力学・熱力学・波動・電磁気・原子）を描画
+    function openPhysicsFieldSelection(courseId) {
+      state.selectedSubject = "physics";
+      state.selectedPhysicsCourse = courseId;
+      const prefix = courseId === "physics-basic" ? "物理基礎" : "物理";
+      physicsCourseIndicator.textContent = prefix;
+
+      physicsFieldCardsGrid.innerHTML = PHYSICS_5_FIELDS.map(pf => {
+        const fieldKey = `${prefix}:${pf.name}`;
+        return `
+          <button
+            type="button"
+            data-action="choose-field"
+            data-field="${fieldKey}"
+            style="--btn-glow: ${pf.glow};"
+            class="field-framed-btn group ${pf.cardBg} text-white rounded-full w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center transition-all duration-300 hover:-translate-y-2 hover:scale-105 active:scale-95 focus:outline-none"
+          >
+            <span class="relative z-10 text-xl sm:text-2xl font-black tracking-wider drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] select-none">${pf.name}</span>
+          </button>
+        `;
+      }).join("");
+
+      switchStep("physics-fields");
+    }
+
+    // 画面2：選択した分野の単元絞り込みボタンを描画
+    function openUnitSelection(fieldKey) {
+      const cfg = FIELD_MAP[fieldKey];
+      if (!cfg) return;
+
+      state.selectedSubject = cfg.subject;
+      if (cfg.courseId) {
+        state.selectedPhysicsCourse = cfg.courseId;
+      }
+      state.selectedField = fieldKey;
+      state.selectedUnit = "ALL";
+
+      const fieldFormulas = FORMULA_DATA.filter(f => f.field === fieldKey);
+      const unitNames = [...new Set(fieldFormulas.map(f => f.unit))];
+
+      unitStepBreadcrumbPrefix.textContent = cfg.subject === "physics" ? cfg.courseName : "数学";
+      unitStepBreadcrumbField.textContent = cfg.displayName;
+      unitSelectionBanner.className = `rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${cfg.headerBg}`;
+      unitSelectionHeading.textContent = `${cfg.badgeLabel} の単元を選択`;
+      unitSelectionSub.textContent = cfg.subtitle;
+      viewAllInFieldCount.textContent = `${fieldFormulas.length}件`;
+
+      unitButtonsGrid.innerHTML = unitNames.map((unit, idx) => {
+        const count = fieldFormulas.filter(f => f.unit === unit).length;
+        return `
+          <button
+            type="button"
+            data-action="choose-unit"
+            data-unit="${unit}"
+            class="group bg-slate-50 hover:bg-white rounded-full px-6 py-4 text-left shadow-md hover:shadow-lg border-2 border-slate-300 ${cfg.hoverBorder} transition-all flex items-center justify-between gap-4 active:scale-[0.99]"
+          >
+            <div class="min-w-0 pl-1">
+              <div class="text-[11px] font-bold text-slate-500">単元 ${idx + 1}</div>
+              <div class="text-base sm:text-lg font-extrabold text-slate-900 truncate">${unit}</div>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold text-white ${cfg.badgeBg}">${count}件</span>
+              <span class="w-8 h-8 rounded-full bg-slate-200 group-hover:bg-slate-800 group-hover:text-white text-slate-700 flex items-center justify-center transition-colors">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </span>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      switchStep("units");
+    }
+
+    // 画面3：公式一覧画面を開く
+    function openFormulaList(fieldKey, unitName = "ALL") {
+      const cfg = FIELD_MAP[fieldKey];
+      if (!cfg) return;
+
+      state.selectedField = fieldKey;
+      state.selectedUnit = unitName;
+      state.revealedIds.clear();
+
+      renderFormulaListView();
+      switchStep("formulas");
+    }
+
+    function renderFormulaListView() {
+      const cfg = FIELD_MAP[state.selectedField];
+      if (!cfg) return;
+
+      const fieldFormulas = FORMULA_DATA.filter(f => f.field === state.selectedField);
+      const unitNames = [...new Set(fieldFormulas.map(f => f.unit))];
+
+      // 見出し・バッジ更新
+      formulaViewFieldBadge.textContent = cfg.badgeLabel;
+      formulaViewFieldBadge.className = `px-3.5 py-1 rounded-full text-xs font-extrabold text-white ${cfg.badgeBg}`;
+      formulaViewHeading.textContent = state.selectedUnit === "ALL"
+        ? `${cfg.badgeLabel}（全単元）の公式一覧`
+        : state.selectedUnit;
+
+      // クイック単元切替ピルバー描画
+      const allActive = state.selectedUnit === "ALL";
+      const allPillHtml = `
+        <button
+          type="button"
+          data-action="quick-unit"
+          data-unit="ALL"
+          class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors ${
+            allActive ? cfg.pillActive : "bg-white text-slate-700 border-slate-300 hover:bg-slate-200"
+          }"
+        >
+          すべて (${fieldFormulas.length})
+        </button>
+      `;
+
+      const unitPillsHtml = unitNames.map(u => {
+        const cnt = fieldFormulas.filter(f => f.unit === u).length;
+        const isActive = state.selectedUnit === u;
+        return `
+          <button
+            type="button"
+            data-action="quick-unit"
+            data-unit="${u}"
+            class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors ${
+              isActive ? cfg.pillActive : "bg-white text-slate-700 border-slate-300 hover:bg-slate-200"
+            }"
+          >
+            ${u} (${cnt})
+          </button>
+        `;
+      }).join("");
+
+      quickUnitFilterBar.innerHTML = allPillHtml + unitPillsHtml;
+
+      // 表示対象の公式抽出
+      const list = state.selectedUnit === "ALL"
+        ? fieldFormulas
+        : fieldFormulas.filter(f => f.unit === state.selectedUnit);
+
+      visibleFormulaCount.textContent = list.length;
+
+      if (list.length === 0) {
+        formulaGrid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      const allRevealed = list.every(item => state.revealedIds.has(item.id));
+      revealAllTempBtn.textContent = allRevealed ? "すべて隠す" : "すべて一時表示";
+
+      // 見やすいコントラスト重視の公式カード描画
+      formulaGrid.innerHTML = list.map(item => {
+        const isMasked = state.memorizeMode && !state.revealedIds.has(item.id);
+        return `
+          <article class="bg-slate-100 rounded-2xl border-2 border-slate-300 shadow-md overflow-hidden flex flex-col">
+            <!-- 分野カラータイトルバー -->
+            <div class="${cfg.headerBg} text-white px-4 py-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold text-white/80 truncate">${item.unit}</div>
+                <h3 class="text-sm sm:text-base font-extrabold leading-snug">${item.title}</h3>
+              </div>
+            </div>
+
+            <!-- 黒板風ダーク背景の数式エリア（赤シートマスク対応） -->
+            <div
+              data-action="toggle-mask"
+              data-id="${item.id}"
+              class="relative bg-slate-900 px-4 py-5 border-b border-slate-700 overflow-x-auto ${isMasked ? "cursor-pointer select-none" : ""}"
+            >
+              <div class="chalkboard-math text-center text-sm sm:text-base transition-opacity duration-200 ${isMasked ? "opacity-0 pointer-events-none" : "opacity-100"}">
+                ${item.latex}
+              </div>
+
+              ${isMasked ? `
+                <div class="absolute inset-0 bg-rose-700/95 hover:bg-rose-600/95 text-white flex flex-col items-center justify-center gap-1 transition-colors">
+                  <span class="text-xs sm:text-sm font-extrabold tracking-wide">タップして公式を表示</span>
+                  <span class="text-[11px] text-rose-100">赤シート暗記モード中</span>
+                </div>
+              ` : ""}
+            </div>
+
+            <!-- ポイント解説エリア -->
+            <div class="px-4 py-3 text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50 flex-1">
+              <span class="inline-block font-extrabold text-slate-900 mr-1">POINT:</span>${item.note}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // KaTeX 数式レンダリング
+      if (window.renderMathInElement) {
+        renderMathInElement(formulaGrid, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 5. イベントリスナー設定
+    // =========================================================================
+    // 画面0：教科選択ボタン（数学・物理）クリック
+    subjectCardsGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action='choose-subject']");
+      if (!btn) return;
+      const subj = btn.dataset.subject;
+      state.selectedSubject = subj;
+      if (subj === "math") {
+        switchStep("math-fields");
+      } else if (subj === "physics") {
+        switchStep("physics-courses");
+      }
+    });
+
+    // 画面1A：数学分野選択ボタンクリック
+    fieldCardsGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action='choose-field']");
+      if (!btn) return;
+      openUnitSelection(btn.dataset.field);
+    });
+
+    // 画面1B：物理課程選択ボタン（物理基礎・物理）クリック
+    physicsCourseCardsGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action='choose-physics-course']");
+      if (!btn) return;
+      openPhysicsFieldSelection(btn.dataset.course);
+    });
+
+    // 画面1C：物理5分野選択ボタンクリック
+    physicsFieldCardsGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action='choose-field']");
+      if (!btn) return;
+      openUnitSelection(btn.dataset.field);
+    });
+
+    // 画面2：単元選択ボタンクリック
+    unitButtonsGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action='choose-unit']");
+      if (!btn) return;
+      openFormulaList(state.selectedField, btn.dataset.unit);
+    });
+
+    // 画面2：「この分野のすべてを表示」ボタン
+    document.getElementById("viewAllInFieldBtn").addEventListener("click", () => {
+      if (state.selectedField) {
+        openFormulaList(state.selectedField, "ALL");
+      }
+    });
+
+    // 画面3：クイック単元切替ピル & 暗記モード個別タップ
+    formulaListView.addEventListener("click", (e) => {
+      const quickBtn = e.target.closest("[data-action='quick-unit']");
+      if (quickBtn) {
+        state.selectedUnit = quickBtn.dataset.unit;
+        state.revealedIds.clear();
+        renderFormulaListView();
+        return;
+      }
+
+      const maskBox = e.target.closest("[data-action='toggle-mask']");
+      if (maskBox && state.memorizeMode) {
+        const id = maskBox.dataset.id;
+        if (state.revealedIds.has(id)) {
+          state.revealedIds.delete(id);
+        } else {
+          state.revealedIds.add(id);
+        }
+        renderFormulaListView();
+      }
+    });
+
+    // 戻るボタン類
+    document.getElementById("homeLogoBtn").addEventListener("click", () => switchStep("subjects"));
+    document.querySelectorAll("[data-action='back-to-subjects']").forEach(btn => {
+      btn.addEventListener("click", () => switchStep("subjects"));
+    });
+    document.getElementById("backToPhysicsCoursesBtn").addEventListener("click", () => {
+      switchStep("physics-courses");
+    });
+
+    function goBackToFieldSelection() {
+      if (state.selectedSubject === "physics") {
+        if (state.selectedPhysicsCourse) {
+          openPhysicsFieldSelection(state.selectedPhysicsCourse);
+        } else {
+          switchStep("physics-courses");
+        }
+      } else if (state.selectedSubject === "math") {
+        switchStep("math-fields");
+      } else {
+        switchStep("subjects");
+      }
+    }
+
+    document.getElementById("backToFieldsFromUnitsBtn").addEventListener("click", goBackToFieldSelection);
+    document.getElementById("backToFieldsFromFormulasBtn").addEventListener("click", goBackToFieldSelection);
+    document.getElementById("backToUnitsFromFormulasBtn").addEventListener("click", () => {
+      if (state.selectedField) {
+        openUnitSelection(state.selectedField);
+      } else {
+        switchStep("subjects");
+      }
+    });
+    document.getElementById("resetToHomeBtn").addEventListener("click", () => switchStep("subjects"));
+
+    // 暗記モード切替（Lucide変換後のsvg要素にも対応）
+    memorizeModeBtn.addEventListener("click", () => {
+      state.memorizeMode = !state.memorizeMode;
+      state.revealedIds.clear();
+      revealAllTempBtn.textContent = "すべて一時表示";
+
+      const iconEl = memorizeModeBtn.querySelector("i, svg");
+      if (state.memorizeMode) {
+        memorizeModeBtn.className = "flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-rose-600 hover:bg-rose-500 text-white border border-rose-400 shadow-md transition-all";
+        if (iconEl) iconEl.setAttribute("data-lucide", "eye");
+        memorizeBanner.classList.remove("hidden");
+      } else {
+        memorizeModeBtn.className = "flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-600 transition-all";
+        if (iconEl) iconEl.setAttribute("data-lucide", "eye-off");
+        memorizeBanner.classList.add("hidden");
+      }
+
+      if (window.lucide) lucide.createIcons();
+      if (state.step === "formulas") {
+        renderFormulaListView();
+      }
+    });
+
+    // 暗記モード：すべて一時表示／すべて隠す
+    revealAllTempBtn.addEventListener("click", () => {
+      const fieldFormulas = FORMULA_DATA.filter(f => f.field === state.selectedField);
+      const list = state.selectedUnit === "ALL"
+        ? fieldFormulas
+        : fieldFormulas.filter(f => f.unit === state.selectedUnit);
+
+      const allRevealed = list.length > 0 && list.every(item => state.revealedIds.has(item.id));
+      if (allRevealed) {
+        state.revealedIds.clear();
+        revealAllTempBtn.textContent = "すべて一時表示";
+      } else {
+        list.forEach(item => state.revealedIds.add(item.id));
+        revealAllTempBtn.textContent = "すべて隠す";
+      }
+      renderFormulaListView();
+    });
+
+    // 初期描画（即時実行＋DOM読み込み完了時にも確実に実行）
+    renderSubjectCards();
+    renderMathFieldCards();
+    renderPhysicsCourseCards();
+    window.addEventListener("DOMContentLoaded", () => {
+      renderSubjectCards();
+      renderMathFieldCards();
+      renderPhysicsCourseCards();
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
